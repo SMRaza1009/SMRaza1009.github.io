@@ -3,8 +3,8 @@ secondary_name: ""
 navbar_name: "Syed Muhammad Raza"
 
 positions:
-  - name: "R&D AI Engineer @ Neubility"
-  - name: "3D/4D Perception | Multimodal MLLMs, VLM, VLA (Physical AI) | Edge AI | Autonomous Driving"
+  - name: "Research Assistant @ CViSS Lab, University of Waterloo"
+  - name: "3D/4D Perception (3D Reconstruction, 3DGS) | MLLMs, VLMs, VLA for 3D Perception | Edge AI"
 
 email: "iamraza1998@gmail.com"
 github: "SMRaza1009"
@@ -14,9 +14,9 @@ cv_link: "/assets/cv/CV_M_Raza.pdf"
 short_bio_text_justify: false
 short_bio: >-
   I am an AI researcher and engineer working in computer vision, robotics,
-  autonomous systems, efficient AI, and multimodal learning. At Neubility,
-  I am focusing on 3D/4D perception, multimodal MLLMs, VLM, VLA (Physical AI),
-  edge AI, and autonomous driving.
+  autonomous systems, efficient AI, and multimodal learning. As a Research
+  Assistant at the CViSS Lab, I am working on 3D/4D perception (3D reconstruction,
+  3D Gaussian Splatting), MLLMs, VLMs and VLA for 3D perception, and edge AI.
 
 portrait_url: "/assets/images/photos/RAZA.jpeg"
 portrait_caption: "Syed Muhammad Raza"
