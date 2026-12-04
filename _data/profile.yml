@@ -36,9 +36,11 @@ education:
     date: "Aug 2018 - Sep 2022"
 
 awards:
+  - name: "Pattern Recognition paper accepted"
+    date: "2026"
+  - name: "BMVC paper accepted"
+    date: "2026"
+  - name: "ICML Workshop paper accepted"
+    date: "2026"
   - name: "Neurocomputing paper accepted"
     date: "2025"
-  - name: "IEEE Access paper accepted"
-    date: "2025"
-  - name: "ICUFN paper accepted"
-    date: "2024"
