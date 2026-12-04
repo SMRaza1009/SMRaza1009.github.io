@@ -24,7 +24,10 @@ container_class: container-xl
     {% endif %}
 
     {% if site.data.display.homepage.show_selected_publications %}
-      {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true | slice: 0, 3 %}
+      {% assign sorted_pubs = site.publications | sort: "date" | reverse %}
+      {% assign pinned_pubs = sorted_pubs | where: "pinned", true %}
+      {% assign other_pubs = sorted_pubs | where: "selected", true | where_exp: "pub", "pub.pinned != true" %}
+      {% assign pubs = pinned_pubs | concat: other_pubs | slice: 0, 3 %}
       {% include widgets/publication_card.html publications=pubs title='Selected Publications' %}
     {% endif %}
   </div>
