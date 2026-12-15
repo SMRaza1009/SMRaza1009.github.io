@@ -1,163 +1,48 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
-/* Consultation page (body.theme-consult) and the homepage consultation card.
-   Colours are taken from the consulting video: deep navy background,
-   cream text, orange and teal accents. */
+/* Consultation page and homepage consultation card.
+   Dark sections modelled on the consultation design graphics. */
 
 .consult,
 .theme-consult {
+    --c-page: #030c13;
     --c-bg: #05111b;
-    --c-bg-alt: #081826;
     --c-panel: #0c1f2e;
-    --c-panel-hover: #10273a;
     --c-border: #173148;
-    --c-text: #f2f2eb;
-    --c-muted: #93a4b5;
-    --c-orange: #ff7a3d;
-    --c-cyan: #3fd2c7;
-    --c-violet: #ff9a5c;
-    --c-grad: linear-gradient(135deg, #ff8a3d 0%, #e5482b 100%);
-    --c-grad-teal: linear-gradient(135deg, #3fd2c7 0%, #1d8fb8 100%);
-    --c-max: 1200px;
+    --c-text: #f5f6f8;
+    --c-muted: #9aa1ad;
+    --c-orange: #f5a54a;
+    --c-cyan: #22c3e6;
+    --c-violet: #8b7cf6;
+    --c-grad: linear-gradient(135deg, #1186b5 0%, #4b55d6 100%);
 }
-
 .consult { font-family: "Inter", "Lato", sans-serif; }
-
-/* ---------- Page theme: no light background anywhere ---------- */
-
-body.theme-consult {
-    background: var(--c-bg);
-    color: var(--c-text);
-    padding-top: 4.75rem;
-}
-
-/* Navbar */
-.theme-consult .navbar {
-    background: rgba(5, 17, 27, 0.78) !important;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    box-shadow: none !important;
-    padding-top: 0.7rem;
-    padding-bottom: 0.7rem;
-    opacity: 1;
-    font-family: "Inter", "Lato", sans-serif;
-}
-.theme-consult .navbar-brand-rich {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    color: var(--c-text) !important;
-    text-decoration: none;
-}
-.theme-consult .brand-mark {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: var(--c-grad);
-    color: #fff;
-    font-weight: 800;
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 6px 18px rgba(255, 122, 61, 0.35);
-}
-.theme-consult .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.theme-consult .brand-text strong { font-size: 1.05rem; font-weight: 700; }
-.theme-consult .brand-tagline {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: var(--c-cyan);
-    font-weight: 600;
-}
-.theme-consult .navbar-nav { align-items: center; }
-.theme-consult .navbar-nav .nav-link {
-    color: #b8c4cf !important;
-    font-weight: 500;
-    font-size: 0.95rem;
-    padding: 0.5rem 0.9rem !important;
-    position: relative;
-    transition: color 0.15s ease;
-}
-.theme-consult .navbar-nav .nav-link:hover { color: #fff !important; }
-.theme-consult .navbar-nav .active .nav-link { color: #fff !important; }
-.theme-consult .navbar-nav .active .nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0.9rem;
-    right: 0.9rem;
-    bottom: 0.1rem;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--c-grad);
-}
-.theme-consult .nav-cta-item { margin-left: 0.75rem; }
-.theme-consult .nav-cta {
-    display: inline-block;
-    background: var(--c-grad);
-    color: #fff !important;
-    font-weight: 700;
-    font-size: 0.9rem;
-    padding: 0.55rem 1.1rem;
-    border-radius: 0.6rem;
-    text-decoration: none !important;
-    box-shadow: 0 6px 18px rgba(255, 122, 61, 0.3);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.theme-consult .nav-cta:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 22px rgba(255, 122, 61, 0.45);
-}
-.theme-consult .navbar-toggler {
-    color: var(--c-text);
-    border: 1px solid var(--c-border);
-    border-radius: 0.6rem;
-}
-@media (max-width: 575.98px) {
-    .theme-consult .navbar-nav { align-items: flex-start; padding-top: 0.5rem; }
-    .theme-consult .nav-cta-item { margin: 0.5rem 0 0.25rem; }
-    .theme-consult .brand-tagline { display: none; }
-}
-
-/* Footer */
-.theme-consult .footer {
-    background: #030c13 !important;
-    border-top: 1px solid var(--c-border) !important;
-    margin-top: 0 !important;
-}
-.theme-consult .footer .text-muted { color: var(--c-muted) !important; }
-
-/* ---------- Sections (full width, content centred) ---------- */
 
 .consult-section {
     background: var(--c-bg);
+    border: 1px solid var(--c-border);
     color: var(--c-text);
-    padding: 5rem max(1.5rem, calc((100% - var(--c-max)) / 2));
-}
-.consult-section.alt {
-    background: var(--c-bg-alt);
-    border-top: 1px solid rgba(255, 255, 255, 0.04);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-}
-@media (max-width: 767.98px) {
-    .consult-section { padding-top: 3.25rem; padding-bottom: 3.25rem; }
+    border-radius: 1.2rem;
+    padding: 3.5rem 2.5rem;
+    margin-top: 1.5rem;
 }
 
-/* Cover video: same colour as the video's own background, so it blends in. */
+@media (max-width: 767.98px) {
+    .consult-section { padding: 2.5rem 1.25rem; }
+}
+
 .consult-cover {
-    background: radial-gradient(ellipse at 50% 45%, #0a1d2c 0%, var(--c-bg) 70%);
+    margin-top: 1.5rem;
+    border-radius: 1.2rem;
+    overflow: hidden;
+    border: 1px solid var(--c-border);
+    background: var(--c-bg);
     line-height: 0;
 }
 .consult-cover video {
-    display: block;
     width: 100%;
-    max-height: calc(100vh - 4.75rem);
+    height: auto;
     aspect-ratio: 16 / 9;
-    object-fit: contain;
-    background: var(--c-bg);
-    margin: 0 auto;
+    display: block;
 }
 
 .consult-eyebrow {
@@ -173,7 +58,7 @@ body.theme-consult {
 .consult-title {
     font-weight: 800;
     letter-spacing: -0.02em;
-    font-size: 2.6rem;
+    font-size: 2.4rem;
     line-height: 1.15;
     color: var(--c-text);
 }
@@ -191,11 +76,9 @@ body.theme-consult {
 .consult-grid {
     display: grid;
     gap: 1.25rem;
-    margin-top: 2.75rem;
+    margin-top: 2.5rem;
 }
-.consult-grid.cols-3 { grid-template-columns: 1fr; }
-@media (min-width: 768px) { .consult-grid.cols-3 { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 992px) { .consult-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+.consult-grid.cols-3 { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .consult-grid.cols-4 { grid-template-columns: 1fr; }
 @media (min-width: 576px) { .consult-grid.cols-4 { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1200px) {
@@ -209,12 +92,6 @@ body.theme-consult {
     border-radius: 1rem;
     padding: 1.6rem;
     color: var(--c-text);
-    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
-}
-.consult-card:hover {
-    border-color: rgba(63, 210, 199, 0.45);
-    background: var(--c-panel-hover);
-    transform: translateY(-2px);
 }
 .consult-card h3 {
     font-size: 1.15rem;
@@ -250,47 +127,39 @@ body.theme-consult {
     justify-content: center;
     font-size: 1.15rem;
     margin-bottom: 1.1rem;
-    background: rgba(63, 210, 199, 0.12);
+    background: rgba(34, 195, 230, 0.12);
     color: var(--c-cyan);
 }
 .consult-icon.violet {
-    background: rgba(255, 122, 61, 0.14);
-    color: var(--c-orange);
+    background: rgba(139, 124, 246, 0.14);
+    color: var(--c-violet);
 }
 
 .consult-cta-card {
     background: var(--c-grad);
     border: 0;
 }
-.consult-cta-card:hover { background: var(--c-grad); }
-.consult-cta-card h3 { font-size: 1.6rem; color: #fff; }
-.consult-cta-card p { color: rgba(255, 255, 255, 0.92); font-size: 1.05rem; }
+.consult-cta-card h3 { font-size: 1.45rem; }
+.consult-cta-card p { color: rgba(255, 255, 255, 0.9); }
 
 .consult a.consult-mail,
-.consult a.consult-mail:hover { color: #fff; font-weight: 700; font-size: 1.1rem; }
+.consult a.consult-mail:hover { color: #fff; font-weight: 700; }
 
 .consult-btn {
     display: inline-block;
     border-radius: 0.6rem;
-    padding: 0.75rem 1.5rem;
+    padding: 0.7rem 1.4rem;
     font-weight: 700;
     text-decoration: none !important;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    transition: opacity 0.15s ease;
 }
-.consult-btn:hover { transform: translateY(-1px); }
-.consult-btn.primary {
-    background: var(--c-grad);
-    color: #fff !important;
-    box-shadow: 0 8px 22px rgba(255, 122, 61, 0.3);
-}
-.consult-btn.ghost {
-    border: 1px solid var(--c-border);
-    color: var(--c-text) !important;
-    background: rgba(255, 255, 255, 0.03);
-}
-.consult-btn.ghost:hover { background: rgba(255, 255, 255, 0.08); }
+.consult-btn:hover { opacity: 0.88; }
+.consult-btn.primary { background: var(--c-grad); color: #fff !important; }
+.consult-btn.ghost { border: 1px solid var(--c-border); color: var(--c-text) !important; }
 
-.consult-figure { margin: 3rem 0 0; }
+.consult-figure {
+    margin: 2.5rem 0 0;
+}
 .consult-figure img {
     width: 100%;
     height: auto;
@@ -319,7 +188,7 @@ body.theme-consult {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     gap: 1.25rem;
-    margin-top: 2.75rem;
+    margin-top: 2.5rem;
 }
 .consult-stat {
     text-align: center;
@@ -329,7 +198,7 @@ body.theme-consult {
     padding: 1.4rem 1rem;
 }
 .consult-stat .num {
-    font-size: 2.2rem;
+    font-size: 2rem;
     font-weight: 800;
     background: var(--c-grad);
     -webkit-background-clip: text;
@@ -347,9 +216,10 @@ body.theme-consult {
 .consult-list .meta { color: var(--c-muted); font-size: 0.9rem; }
 .consult-list a { color: var(--c-cyan); }
 
+.consult-steps { counter-reset: step; }
 .consult-step .step-num {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: var(--c-grad);
     color: #fff;
@@ -360,8 +230,7 @@ body.theme-consult {
     margin-bottom: 1rem;
 }
 
-/* ---------- Homepage card ---------- */
-
+/* Homepage card */
 .consult-home {
     background: var(--c-bg);
     color: var(--c-text);
@@ -374,8 +243,8 @@ body.theme-consult {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 85% 0%, rgba(255, 122, 61, 0.22), transparent 55%),
-                radial-gradient(circle at 0% 100%, rgba(63, 210, 199, 0.16), transparent 50%);
+    background: radial-gradient(circle at 85% 0%, rgba(75, 85, 214, 0.35), transparent 55%),
+                radial-gradient(circle at 0% 100%, rgba(17, 134, 181, 0.25), transparent 50%);
     pointer-events: none;
 }
 .consult-home > * { position: relative; }
@@ -390,3 +259,65 @@ body.theme-consult {
     border: 1px solid var(--c-border);
     color: var(--c-text);
 }
+
+/* ---------- Page theme (body.theme-consult): dark navy from the video ---------- */
+
+body.theme-consult {
+    background: var(--c-page);
+    color: var(--c-text);
+}
+.theme-consult .navbar {
+    background: rgba(3, 12, 19, 0.88) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--c-border);
+    box-shadow: none !important;
+    opacity: 1;
+}
+.theme-consult .navbar-brand-rich {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--c-text) !important;
+    text-decoration: none;
+}
+.theme-consult .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--c-grad);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.theme-consult .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.theme-consult .brand-tagline {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--c-cyan);
+    font-weight: 600;
+}
+.theme-consult .navbar-nav .nav-link { position: relative; }
+.theme-consult .navbar-nav .active .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--c-cyan);
+}
+@media (max-width: 575.98px) {
+    .theme-consult .brand-tagline { display: none; }
+}
+.theme-consult .footer {
+    background: var(--c-page) !important;
+    border-top: 1px solid var(--c-border) !important;
+}
+.theme-consult .footer .text-muted { color: var(--c-muted) !important; }
