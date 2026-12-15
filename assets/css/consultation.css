@@ -27,6 +27,20 @@
     .consult-section { padding: 2.5rem 1.25rem; }
 }
 
+.consult-cover {
+    margin-top: 1.5rem;
+    border-radius: 1.2rem;
+    overflow: hidden;
+    background: var(--c-bg);
+    line-height: 0;
+}
+.consult-cover video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    display: block;
+}
+
 .consult-eyebrow {
     text-transform: uppercase;
     letter-spacing: 0.18em;

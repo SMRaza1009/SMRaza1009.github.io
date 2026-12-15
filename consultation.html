@@ -14,6 +14,15 @@ extra_css:
 
 <div class="consult">
 
+  <!-- Cover video -->
+  <section class="consult-cover">
+    <video autoplay muted loop playsinline controls preload="metadata"
+           poster="{{ '/assets/images/consultation/video-poster.jpg' | relative_url }}"
+           aria-label="AI and robotics consulting by {{ site.data.profile.primary_name }}: the problems we solve, our services and how to book a consultation">
+      <source src="{{ '/assets/videos/ai-consulting.mp4' | relative_url }}" type="video/mp4">
+    </video>
+  </section>
+
   <!-- Hero -->
   <section class="consult-section text-center">
     <div class="consult-eyebrow cyan">Consultation Services</div>
