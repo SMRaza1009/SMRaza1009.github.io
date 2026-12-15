@@ -1,0 +1,125 @@
+# Content for the Consultation page (consultation.html) and the homepage
+# consultation card (_includes/widgets/consultation_card.html).
+
+booking_email: "iamraza1998@gmail.com"
+booking_subject: "Consultation Request"
+
+intro: >-
+  We provide expert AI, robotics, and software engineering consultation, backed
+  by over four years of academic research, scientific publications, and
+  industrial R&D experience. We help businesses, startups, engineers, and
+  researchers transform complex ideas into production-ready solutions.
+
+# Short tags shown on the homepage card.
+home_chips:
+  - "AI / ML / DL"
+  - "2D / 3D Perception"
+  - "Autonomous Systems"
+  - "Physical AI"
+  - "Edge AI"
+  - "Full-Stack"
+  - "Research & Tutoring"
+
+challenges:
+  - title: "Lab accuracy, field failures"
+    problem: "Your model scores well on benchmarks but breaks under new lighting, weather, sites or camera angles."
+    fix: "Domain adaptation, targeted data and fine-tuning on your own real-world footage."
+  - title: "Too slow for your hardware"
+    problem: "The model is too large or too slow for your Jetson, mobile chip or microcontroller."
+    fix: "Pruning, INT8 quantization and TensorRT deployment tuned to your target hardware."
+  - title: "Unreliable perception"
+    problem: "Missed detections, drifting tracks, noisy depth and sensors that don't line up."
+    fix: "2D/3D perception pipelines with calibrated multi-sensor fusion and robust tracking."
+  - title: "Robots that can't cope"
+    problem: "Navigation, localization or grasping works in demos but fails in real environments."
+    fix: "Perception, navigation and VLM/VLA-based manipulation for robots, drones and UGVs."
+  - title: "Research stuck on paper"
+    problem: "Promising papers and prototypes that never make it into your product."
+    fix: "Research to production: we reproduce, adapt and ship state-of-the-art methods."
+  - title: "AI not in your product"
+    problem: "You have a model, but no web, mobile or SaaS product your users can actually use."
+    fix: "Full-stack AI apps and MaaS / QaaS / SaaS delivery, from API to interface."
+
+# icon: Font Awesome 6 class. tone: "" (cyan) or "violet".
+services:
+  - title: "AI, Machine Learning & Deep Learning"
+    icon: "fa-solid fa-diagram-project"
+    text: "Custom model development, training, fine-tuning, architecture design, and optimization."
+  - title: "MaaS, QaaS & SaaS"
+    icon: "fa-solid fa-layer-group"
+    text: "Model as a Service, Quantization as a Service, and Software as a Service."
+  - title: "2D / 3D Perception"
+    icon: "fa-solid fa-eye"
+    text: "Object detection, segmentation, tracking, depth estimation, point-cloud processing, 3D reconstruction, and Gaussian Splatting."
+  - title: "Autonomous Driving"
+    icon: "fa-solid fa-car-side"
+    text: "Multi-camera perception, 2D/3D object detection and tracking, sensor fusion, environmental understanding, and automated dataset generation."
+  - title: "Autonomous Mobile & Ground Robots (UGVs / AMRs)"
+    icon: "fa-solid fa-location-arrow"
+    text: "Navigation, localization, mapping, obstacle detection, robotic perception, and intelligent decision-making."
+  - title: "Drones & UAVs"
+    icon: "fa-solid fa-helicopter"
+    text: "Customized drone solutions, aerial perception, autonomous navigation, infrastructure inspection, and sensor integration."
+  - title: "Physical AI & Robotic Manipulation"
+    icon: "fa-solid fa-robot"
+    tone: "violet"
+    text: "Custom Vision-Language Models (VLMs), Vision-Language-Action Models (VLAs), World Action Models (WAMs), and contact-rich manipulation policies."
+  - title: "Edge AI & TinyML"
+    icon: "fa-solid fa-microchip"
+    tone: "violet"
+    text: "Model compression, pruning, quantization, and high-FPS deployment across mobile devices, NVIDIA Jetson Orin platforms, and microcontrollers."
+  - title: "Hardware Solutions"
+    icon: "fa-solid fa-camera"
+    tone: "violet"
+    text: "Sensor selection, camera calibration, LiDAR integration, sensor fusion, and custom robotic hardware configurations."
+  - title: "Full-Stack Application Development"
+    icon: "fa-solid fa-code"
+    tone: "violet"
+    text: "AI-integrated web and mobile applications, SaaS platforms, backend APIs, and cloud deployment."
+  - title: "AI for Civil Engineering"
+    icon: "fa-solid fa-building"
+    tone: "violet"
+    text: "Infrastructure inspection, construction monitoring, structural defect detection, digital twins, and 3D reconstruction."
+  - title: "Research Consultation"
+    icon: "fa-solid fa-flask"
+    tone: "violet"
+    text: "Literature reviews, research gap identification, mathematical formulation, experimental design, and scientific manuscript assistance."
+  - title: "Personalized Tutoring"
+    icon: "fa-solid fa-chalkboard-user"
+    tone: "violet"
+    text: "Artificial intelligence, machine learning, deep learning, probability, statistics, linear algebra, and calculus."
+
+questions:
+  - "Which AI architecture, sensors, and computing hardware should I select?"
+  - "How can I develop autonomous perception and navigation systems for vehicles, drones, or ground robots?"
+  - "How can I improve model accuracy and inference speed while reducing computational costs?"
+  - "How can I deploy complex AI models on edge devices?"
+  - "How can I integrate AI into an existing application or commercial product?"
+  - "How can I develop a novel, mathematically justified research methodology?"
+
+# Industrial and research experience shown in the portfolio section (from the CV).
+experience:
+  - org: "CViSS Lab, University of Waterloo"
+    role: "Research Assistant · PhD (3D Computer Vision, Physical AI)"
+    date: "Sep 2026 – Present"
+    text: "3D/4D perception, 3D reconstruction and Gaussian Splatting, and VLMs/VLAs for 3D perception."
+  - org: "Neubility Inc., Seoul"
+    role: "R&D AI Robotics Engineer"
+    date: "Oct 2025 – Oct 2026"
+    text: "Multi-camera 2D/3D tracking and pseudo-labeling, DINOv3-based multi-task perception, and INT8 TensorRT deployment on the Neubie autonomous robot through ROS2."
+  - org: "3i Inc., Seoul"
+    role: "R&D AI Software Engineer"
+    date: "Jan 2025 – Oct 2025"
+    text: "Detection, occlusion-robust tracking, pose estimation and real-time on-device inference for the PIVO sports-tracking app, plus 3D avatar and mesh optimization."
+  - org: "WENS Lab, Kumoh National Institute of Technology"
+    role: "Research Assistant, Deep Learning & Computer Vision"
+    date: "Feb 2023 – Present"
+    text: "Autonomous person-following carts, UAV vision for smart factories, lightweight CNNs for edge devices, and UxV perception and 3D mapping."
+
+booking_steps:
+  - title: "Email us"
+    text: "Send a short description of your problem, goals and timeline to the email below."
+  - title: "Intro Zoom meeting"
+    text: "We agree on a date and time together and meet on Zoom to scope the work."
+  - title: "Payment details"
+    text: "Payment method details are shared after the first Zoom meeting."

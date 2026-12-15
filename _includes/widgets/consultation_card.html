@@ -1,0 +1,13 @@
+{% assign c = site.data.consultation %}
+<div class="consult mt-3">
+  <div class="consult-home shadow-sm">
+    <div class="consult-eyebrow cyan mb-2">Consultation Services</div>
+    <h2>From AI Bottleneck to Deployed Solution</h2>
+    <p class="mb-0">Expert AI, robotics and software engineering consultation for businesses, startups, engineers and researchers, backed by 4+ years of research, publications and industrial R&amp;D.</p>
+    <div class="consult-chips">
+      {% for chip in c.home_chips %}<span class="consult-chip">{{ chip }}</span>{% endfor %}
+    </div>
+    <a class="consult-btn primary mr-2 mb-2" href="{{ '/consultation.html' | relative_url }}"><i class="fas fa-handshake mr-2"></i>Explore services</a>
+    <a class="consult-btn ghost mb-2" href="mailto:{{ c.booking_email }}?subject={{ c.booking_subject | uri_escape }}"><i class="fas fa-envelope mr-2"></i>Book via email</a>
+  </div>
+</div>

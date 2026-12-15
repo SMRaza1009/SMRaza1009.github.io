@@ -3,6 +3,8 @@ layout: default
 title: Homepage
 navbar_title: Home
 container_class: container-xl
+extra_css:
+  - /assets/css/consultation.css
 ---
 
 <div class="row">
@@ -11,6 +13,10 @@ container_class: container-xl
   </div>
   <div class="col-12 col-lg-8">
     {% include widgets/profile_card_bio_only.html %}
+
+    {% if site.data.display.homepage.show_consultation %}
+      {% include widgets/consultation_card.html %}
+    {% endif %}
 
     {% if site.data.display.homepage.show_experience %}
       {% include widgets/experience_card.html %}

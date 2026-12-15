@@ -1,0 +1,170 @@
+---
+layout: default
+title: Consultation Services
+navbar_title: Consultation
+container_class: container-xl
+extra_css:
+  - /assets/css/consultation.css
+---
+{% assign c = site.data.consultation %}
+{% capture mailto %}mailto:{{ c.booking_email }}?subject={{ c.booking_subject | uri_escape }}{% endcapture %}
+{% assign accepted = site.publications | where: "status", "Accepted" | sort: "date" | reverse %}
+{% assign first_author = accepted | where: "authorship", "1st Author" %}
+{% assign projects = site.showcase | where: "show", true | sort: "date" | reverse %}
+
+<div class="consult">
+
+  <!-- Hero -->
+  <section class="consult-section text-center">
+    <div class="consult-eyebrow cyan">Consultation Services</div>
+    <h1 class="consult-title">From AI Bottleneck to Deployed Solution</h1>
+    <p class="consult-lead">{{ c.intro }}</p>
+    <div class="mt-4">
+      <a class="consult-btn primary m-1" href="{{ mailto }}"><i class="fas fa-envelope mr-2"></i>Book a consultation</a>
+      <a class="consult-btn ghost m-1" href="#portfolio"><i class="fas fa-briefcase mr-2"></i>View portfolio</a>
+    </div>
+    <figure class="consult-figure">
+      <img src="{{ '/assets/images/consultation/problem-to-solution.jpg' | relative_url }}"
+           alt="Your challenges (lab accuracy but field failures, too slow for your hardware, unreliable perception, robots that can't cope, research stuck on paper, AI not in your product) flow through research-backed diagnosis and engineering and deployment into our solutions: AI/ML/DL, MaaS/QaaS/SaaS, 2D/3D perception, autonomous systems, physical AI, edge AI and full-stack apps.">
+    </figure>
+  </section>
+
+  <!-- Challenges -->
+  <section class="consult-section">
+    <div class="text-center">
+      <div class="consult-eyebrow orange">Sound familiar?</div>
+      <h2 class="consult-title">Where AI Projects Get Stuck, and How We Fix Them</h2>
+      <p class="consult-lead">Each challenge below is one we solve with research-grade methods and production engineering.</p>
+    </div>
+    <div class="consult-grid cols-3">
+      {% for item in c.challenges %}
+      <div class="consult-card">
+        <h3 class="problem-title"><i class="fas fa-circle-exclamation"></i>{{ item.title }}</h3>
+        <p>{{ item.problem }}</p>
+        <div class="fix">
+          <div class="fix-label">How we fix it</div>
+          <p>{{ item.fix }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="consult-section" id="services">
+    <div class="text-center">
+      <div class="consult-eyebrow cyan">Our solutions</div>
+      <h2 class="consult-title">Research-Grade AI, Engineered for Production</h2>
+      <p class="consult-lead">Our consultation services include:</p>
+    </div>
+    <div class="consult-grid cols-4">
+      {% for s in c.services %}
+      <div class="consult-card">
+        <div class="consult-icon {{ s.tone }}"><i class="{{ s.icon }}"></i></div>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+      </div>
+      {% endfor %}
+      <div class="consult-card consult-cta-card span-rest">
+        <h3>Have a hard AI problem?</h3>
+        <p>Email us to set up an intro Zoom call. Scheduling and payment details follow the first meeting.</p>
+        <p class="mt-4 mb-0"><a class="consult-mail" href="{{ mailto }}"><i class="far fa-envelope mr-2"></i>{{ c.booking_email }}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="consult-section">
+    <div class="text-center">
+      <div class="consult-eyebrow orange">Ask us</div>
+      <h2 class="consult-title">What Questions Can We Answer?</h2>
+    </div>
+    <ul class="consult-questions">
+      {% for q in c.questions %}
+      <li><i class="fas fa-circle-question"></i><span>{{ q }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <!-- Portfolio -->
+  <section class="consult-section" id="portfolio">
+    <div class="text-center">
+      <div class="consult-eyebrow cyan">Portfolio</div>
+      <h2 class="consult-title">Backed by Research and Industry</h2>
+      <p class="consult-lead">{{ site.data.profile.primary_name }}: {{ site.data.profile.positions[0].name }}.</p>
+    </div>
+
+    <div class="consult-stats">
+      <div class="consult-stat"><div class="num">4+</div><div class="label">Years of research &amp; R&amp;D</div></div>
+      <div class="consult-stat"><div class="num">{{ accepted | size }}</div><div class="label">Accepted publications</div></div>
+      <div class="consult-stat"><div class="num">{{ first_author | size }}</div><div class="label">First-author papers</div></div>
+      <div class="consult-stat"><div class="num">{{ c.experience | size }}</div><div class="label">Research &amp; industry roles</div></div>
+    </div>
+
+    <div class="consult-grid cols-3" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+      <div class="consult-card">
+        <h3><i class="fas fa-briefcase mr-2" style="color: var(--c-cyan);"></i>Experience</h3>
+        <ul class="consult-list mt-3">
+          {% for e in c.experience %}
+          <li>
+            <div><strong>{{ e.org }}</strong></div>
+            <div class="meta">{{ e.role }} · {{ e.date }}</div>
+            <div class="meta mt-1">{{ e.text }}</div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="consult-card">
+        <h3><i class="fas fa-file-lines mr-2" style="color: var(--c-cyan);"></i>Accepted Publications</h3>
+        <ul class="consult-list mt-3">
+          {% for pub in accepted %}
+          <li>
+            <div>{{ pub.title }}</div>
+            <div class="meta">{{ pub.venue }} · {{ pub.authorship }}
+              {% if pub.paper_pdf and pub.paper_pdf != "" %} · <a href="{{ pub.paper_pdf | relative_url }}">PDF</a>{% endif %}
+              {% if pub.project_page and pub.project_page != "" %} · <a href="{{ pub.project_page | relative_url }}">Project Page</a>{% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+        <p class="mt-3"><a href="{{ '/publications.html' | relative_url }}" style="color: var(--c-cyan);">All publications <i class="fas fa-angle-double-right"></i></a></p>
+      </div>
+
+      <div class="consult-card">
+        <h3><i class="fas fa-cubes mr-2" style="color: var(--c-cyan);"></i>Selected Projects</h3>
+        <ul class="consult-list mt-3">
+          {% for p in projects %}
+          <li>{{ p.title }}</li>
+          {% endfor %}
+        </ul>
+        <p class="mt-3"><a href="{{ '/research-projects.html' | relative_url }}" style="color: var(--c-cyan);">Project details <i class="fas fa-angle-double-right"></i></a></p>
+        {% if site.data.profile.cv_link %}
+        <p class="mt-2"><a href="{{ site.data.profile.cv_link | relative_url }}" target="_blank" style="color: var(--c-cyan);"><i class="fas fa-file-alt mr-1"></i>Curriculum Vitae</a></p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section class="consult-section" id="book">
+    <div class="text-center">
+      <div class="consult-eyebrow orange">How to book</div>
+      <h2 class="consult-title">Book Your Consultation</h2>
+      <p class="consult-lead">Booking is by email. Date, time and payment are arranged personally, not through an online form.</p>
+    </div>
+    <div class="consult-grid cols-3 consult-steps">
+      {% for step in c.booking_steps %}
+      <div class="consult-card consult-step">
+        <div class="step-num">{{ forloop.index }}</div>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-5">
+      <a class="consult-btn primary" href="{{ mailto }}"><i class="fas fa-envelope mr-2"></i>{{ c.booking_email }}</a>
+    </div>
+  </section>
+
+</div>
